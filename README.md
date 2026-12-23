@@ -16,7 +16,8 @@ I design and build game engines. **Pace** is my own engine and open-city game: m
 A complete third-person open-city game on an engine I wrote myself, with no Unreal and no Unity underneath: C++20, SDL3 and SDL_GPU (Metal). Walk, sprint, vault, climb, take cover, shoot and drive through a living city, with a character who moves on real motion capture.
 
 <p align="center">
-  <img src="assets/pace/driving.gif" width="100%" alt="Driving through Port Calder in Pace: traffic, pedestrians and a corner taken at speed"/>
+  <img src="assets/pace/robbery.gif" width="100%" alt="A liquor store robbery in Pace: the clerk fills the bag, then an escape up a fire escape and over the roofs with the police behind"/>
+  <br/><sub>A liquor store robbery, played in the engine: the till, the fire escape, then over the roofs with the police behind you</sub>
 </p>
 
 <table>
@@ -29,6 +30,11 @@ A complete third-person open-city game on an engine I wrote myself, with no Unre
 </table>
 
 First commit on 7 December 2026. I work solo and direct AI coding agents, and the engine grows every day. The repository is private, and **the source code is available on request**: [email me](mailto:christianangelovv@gmail.com).
+
+<p align="center">
+  <img src="assets/pace/driving.gif" width="100%" alt="Driving through Port Calder in Pace: traffic, pedestrians and a corner taken at speed"/>
+  <br/><sub>Any car in Port Calder can be driven, through live traffic and street crowds</sub>
+</p>
 
 <table>
   <tr>
