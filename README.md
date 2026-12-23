@@ -1,129 +1,109 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:58a6ff&height=220&section=header&text=Christian%20Angelov&fontSize=55&fontColor=ffffff&fontAlignY=35&desc=Software%20Developer%20%7C%20Game%20Dev%20%7C%20Bulgaria%20%F0%9F%87%A7%F0%9F%87%AC&descSize=18&descAlignY=55&animation=fadeIn"/>
+<img src="assets/banner.svg" width="100%" alt="Christian Angelov, C++ game engine programmer: animation, rendering, physics, AI, tools"/>
 
-<div align="center">
-  <img src="https://komarev.com/ghpvc/?username=Kryskata-C&style=for-the-badge&color=58a6ff&labelColor=161b22&label=PROFILE+VIEWS"/>
-  <img src="https://img.shields.io/github/followers/Kryskata-C?style=for-the-badge&color=58a6ff&labelColor=161b22&label=FOLLOWERS"/>
-</div>
+I design and build game engines. **Pace** is my own engine and open-city game: more than 150,000 lines of code, 80,000 of them C++20, built in 16 days and growing every day. **ChessVision** is my own product: a chess engine that plays like a human, with paying subscribers. Both are solo work, designed, built and shipped by me.
 
-<br/>
+**Open to remote work:** engine, gameplay, animation and tools programming. Junior roles, internships and contract.
 
-<div align="center">
+<p>
+  <a href="mailto:christianangelovv@gmail.com"><b>Email me</b></a> ·
+  <a href="https://chessvision.cc"><b>chessvision.cc</b></a>
+</p>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&random=false&width=700&lines=Game+Engine+%26+Graphics+Programming;Computer+Vision+%26+AI+Tooling;Full-Stack+Web+%26+Mobile+Apps;Building+at+the+intersection+of+games+%26+AI)](https://git.io/typing-svg)
+---
 
-</div>
+## Pace Engine
 
-<br/>
+A complete third-person open-city game on an engine I wrote myself, with no Unreal and no Unity underneath: C++20, SDL3 and SDL_GPU (Metal). Walk, sprint, vault, climb, take cover, shoot and drive through a living city, with a character who moves on real motion capture.
 
-## 🧑‍💻 About Me
+<table>
+  <tr>
+    <td align="center" width="25%"><h3>150,000+</h3>lines of code, 80,000 of them C++20</td>
+    <td align="center" width="25%"><h3>~700</h3>commits in the first 16 days</td>
+    <td align="center" width="25%"><h3>1.80 ms</h3>of work per frame, 14 characters on screen</td>
+    <td align="center" width="25%"><h3>104</h3>deterministic gameplay tests</td>
+  </tr>
+</table>
 
-```csharp
-var christian = new Developer
-{
-    Location     = "Bulgaria 🇧🇬",
-    Focus        = new[] { "Game Dev", "Graphics Programming", "Computer Vision", "Full-Stack" },
-    Languages    = new[] { "C#", "Python", "TypeScript", "Swift", "GLSL" },
-    CurrentWork  = new[] { "KryskataFund — crowdfunding platform", "Marvel Rivals CV tooling (YOLOv8)" },
-    Interests    = new[] { "Rendering pipelines", "AI-assisted tools", "Real-time systems" },
-    Goal         = "Ship products at the intersection of games and AI"
-};
+First commit on 7 December 2026. I work solo and direct AI coding agents, and the engine grows every day. The repository is private, and **the source code is available on request**: [email me](mailto:christianangelovv@gmail.com).
+
+### What is in it
+
+| System | What I built |
+|---|---|
+| **Animation** | Motion matching over 19 minutes of motion capture (38 with mirrored copies), searched 10 times a second. Inertialized transitions, analytic two-bone IK, foot locking. Vault, mantle, wall-climb and cover systems that fit recorded motion to the level. |
+| **Rendering** | Forward renderer on SDL_GPU with shaders compiled at runtime (GLSL → SPIR-V → Metal). HDR and tone mapping, sun and lamp shadows, day and night, fog, GPU skinning, hair strands, decals, particles, SDF text. Frustum and occlusion culling, mesh LODs, KTX2/BC7 textures. |
+| **Physics** | Jolt Physics for active ragdolls with joint limits and a muscle at every joint, and for vehicles. Shot reactions go from a flinch to a fall to getting up again. |
+| **AI** | NPCs with senses, state machines, cover selection and A* navigation. Guards, police and civilians who react to a bank robbery. |
+| **World** | Port Calder, an open city with districts, traffic and street life. Any car can be driven, with a gearbox and a granular engine sound built from real recordings. |
+| **Audio** | My own mixer: one-shots and loops, volume groups, ducking, reverb and a limiter. |
+| **Tools** | In-game world editor and tuning UI, a profiler, a remote-control protocol for the running game, and 67,000 lines of Python for Blender asset and city tooling. |
+| **Testing** | 104 scripted runs feed inputs at a fixed 60 fps and check the numbers that come out. 15 minutes of play replays in 55 seconds. |
+
+### Performance
+
+Measured on an M4 Pro at 3456 × 2234 with 4× anti-aliasing, in the bank scene with 14 characters, an alarm and a gunfight.
+
+| | Before | After |
+|---|---|---|
+| Work per frame | 3.84 ms | **1.80 ms** |
+| Frame rate, uncapped | 233 fps | **329 fps** |
+| One motion-matching search | 0.36 ms | **0.06 ms** |
+
+The motion search became 6 times faster by pruning with bounding boxes, and returns bit-identical results: I checked it against 2,890 recorded searches.
+
+<sub>Credits: motion capture from Ubisoft La Forge's LaFAN1 dataset (CC BY-NC-ND 4.0). City buildings from KitBash3D kits. Built on SDL3, Jolt Physics, Dear ImGui, meshoptimizer and bc7enc.</sub>
+
+---
+
+## ChessVision
+
+An innovative chess engine that plays like a person, not like a machine. I designed it meticulously around one idea: **read the opponent, then play like them, only slightly better.** It is a real product, sold by monthly subscription at [chessvision.cc](https://chessvision.cc) for macOS and Windows. I am the founder and the only developer.
+
+```
+screen → board → pieces → legal game state → Stockfish → human-play model → overlay
 ```
 
-<br/>
+- **It reads the opponent.** One rating-to-accuracy curve runs both ways: it estimates the opponent's strength from their own moves, and its own strength from the moves it plays.
+- **It plays at their level, plus a little.** A stochastic policy over Stockfish's candidate moves (softmax over regret, opponent-adaptive risk) picks the move a slightly stronger human would find, with small natural slips in the right places.
+- **It thinks like a person.** A think-time model decides how long a human would spend on each move, paced to the clock.
+- **Nothing was set by feel.** Every constant in the model was tuned by self-play.
+- **It sees the board itself.** Real-time computer vision finds the board on any display and reads all 64 squares, then rebuilds a legal game from noisy frames: a change counts only if it is a legal move.
+- **It is a whole product.** 15,000 lines of Python in 327 commits: packaging for two platforms, auto-update, accounts, and billing with Supabase and Stripe.
 
-## ⚡ Tech Stack
+---
 
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=cs,py,ts,swift,js,dotnet,docker,html,css,git&theme=dark&perline=10" />
-</div>
+## More work
 
-<br/>
+| Project | What it is | Stack |
+|---|---|---|
+| [KryskataFund](https://github.com/Kryskata-C/KryskataFund) | Crowdfunding platform with payments, my diploma project | ASP.NET Core 8, PostgreSQL, Stripe, Docker, GitHub Actions |
+| [Pit Crawler](https://github.com/Kryskata-C/pit-crawler) | Browser action RPG with procedurally generated dungeons, four skills and boss fights | TypeScript, Phaser 3 |
+| Nightbill | Shipped iOS app | Swift |
 
-## 🚀 Featured Projects
+Pace is not my first engine: before it I built a 2D engine on raw OpenGL.
 
-<div align="center">
-<table>
-<tr>
-<td width="50%">
+## Experience
 
-### 🎮 2D OpenGL Engine
-[![Repo](https://img.shields.io/badge/View_Repo-161b22?style=for-the-badge&logo=github)](https://github.com/Kryskata-C/2D-OpenGl-OpenTk-Engine)
+| | | |
+|---|---|---|
+| **NewHope** | Full-Stack Developer: C#/ASP.NET Core, PostgreSQL, Docker | Sep 2025 – present |
+| **SoftUni Buditel** | C# Developer Intern | Summer 2024, May – Jun 2025 |
+| **Cleverpine** | Software Engineer, one-month engagement | Aug 2024 |
+| **Haemimont Games** | Java Developer Intern at a game studio, at 16 | Summer 2023 |
 
-Custom 2D game engine built **from scratch** with C# and OpenTK. Full rendering pipeline, entity-component system, real-time graphics, and shader support — no engine abstractions.
+**Education:** B.Sc. Computer Science (English Program), KMUTT, Bangkok, 2026 – 2030.
 
-![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=csharp&logoColor=white)
-![OpenGL](https://img.shields.io/badge/OpenGL-5586A4?style=flat-square&logo=opengl&logoColor=white)
-![OpenTK](https://img.shields.io/badge/OpenTK-161b22?style=flat-square)
+## Stack
 
-</td>
-<td width="50%">
+**Languages:** C++20, C#, Python, Java, Swift, GLSL<br/>
+**Engine:** SDL3, SDL_GPU, Metal, OpenGL, Jolt Physics, Dear ImGui, CMake, Blender scripting<br/>
+**Also:** OpenCV, ASP.NET Core, PostgreSQL, Docker, Git
 
-### ♟️ Chessbot
-[![Repo](https://img.shields.io/badge/View_Repo-161b22?style=for-the-badge&logo=github)](https://github.com/Kryskata-C/chessbot)
+## Contact
 
-Real-time chess assistant using **computer vision** to detect the board state directly from your screen and Stockfish to highlight the best move — no chess site integration needed.
+Based in Bangkok (UTC+7), EU citizen, working remotely. Email: [christianangelovv@gmail.com](mailto:christianangelovv@gmail.com)
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
-![Stockfish](https://img.shields.io/badge/Stockfish-161b22?style=flat-square)
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 🃏 Belot AI Assistant
-[![Repo](https://img.shields.io/badge/View_Repo-161b22?style=for-the-badge&logo=github)](https://github.com/Kryskata-C/belot-bot)
-
-AI-powered card game assistant — injects into live game state via JavaScript, then surfaces real-time bidding & play recommendations through a floating **PyQt6 overlay**.
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![PyQt6](https://img.shields.io/badge/PyQt6-41CD52?style=flat-square&logo=qt&logoColor=white)
-![JS](https://img.shields.io/badge/JS_Injection-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-
-</td>
-<td width="50%">
-
-### 💰 KryskataFund
-[![Repo](https://img.shields.io/badge/View_Repo-161b22?style=for-the-badge&logo=github)](https://github.com/Kryskata-C/KryskataFund)
-
-Full-stack **crowdfunding platform** — campaign management, payments, user auth, and discovery. Built on ASP.NET Core with one of my largest codebases to date.
-
-![ASP.NET](https://img.shields.io/badge/ASP.NET_Core-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=csharp&logoColor=white)
-![Full-Stack](https://img.shields.io/badge/Full--Stack-161b22?style=flat-square)
-
-</td>
-</tr>
-</table>
-</div>
-
-<br/>
-
-## 📊 GitHub Stats
-
-<div align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com?user=Kryskata-C&theme=github-dark-blue&hide_border=true&background=0d1117&ring=58a6ff&fire=58a6ff&currStreakLabel=58a6ff&dates=c9d1d9&sideLabels=58a6ff&stroke=58a6ff"/>
-</div>
-
-<br/>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kryskata-C/Kryskata-C/output/github-contribution-grid-snake-dark.svg">
-    <img alt="contribution snake animation" src="https://raw.githubusercontent.com/Kryskata-C/Kryskata-C/output/github-contribution-grid-snake.svg">
-  </picture>
-</div>
-
-<br/>
-
-## 🌐 Connect
-
-<div align="center">
-
-[![GitHub](https://img.shields.io/badge/GitHub-Kryskata--C-161b22?style=for-the-badge&logo=github)](https://github.com/Kryskata-C)
-[![Email](https://img.shields.io/badge/Email-christianangelovv%40gmail.com-161b22?style=for-the-badge&logo=gmail&logoColor=EA4335)](mailto:christianangelovv@gmail.com)
-
-</div>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:58a6ff&height=120&section=footer"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kryskata-C/Kryskata-C/output/github-contribution-grid-snake-dark.svg">
+  <img width="100%" alt="Contribution graph" src="https://raw.githubusercontent.com/Kryskata-C/Kryskata-C/output/github-contribution-grid-snake.svg">
+</picture>
