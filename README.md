@@ -16,8 +16,8 @@ I design and build game engines. **Pace** is my own engine and open-city game: m
 A complete third-person open-city game on an engine I wrote myself, with no Unreal and no Unity underneath: C++20, SDL3 and SDL_GPU (Metal). Walk, sprint, vault, climb, take cover, shoot and drive through a living city, with a character who moves on real motion capture.
 
 <p align="center">
-  <img src="assets/pace/robbery.gif" width="100%" alt="A liquor store robbery in Pace: the clerk fills the bag, then an escape up a fire escape and over the roofs with the police behind"/>
-  <br/><sub>A liquor store robbery, played in the engine: the till, the fire escape, then over the roofs with the police behind you</sub>
+  <img src="assets/pace/bank-robbery.gif" width="100%" alt="A bank robbery in Pace with the debug overlay on: the lobby at gunpoint, the escape down the street, and a handbrake turn in the getaway car"/>
+  <br/><sub>A bank robbery in the debug build, overlay on: the lobby, the escape on foot, and the getaway drive</sub>
 </p>
 
 <table>
