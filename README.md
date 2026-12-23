@@ -15,6 +15,10 @@ I design and build game engines. **Pace** is my own engine and open-city game: m
 
 A complete third-person open-city game on an engine I wrote myself, with no Unreal and no Unity underneath: C++20, SDL3 and SDL_GPU (Metal). Walk, sprint, vault, climb, take cover, shoot and drive through a living city, with a character who moves on real motion capture.
 
+<p align="center">
+  <img src="assets/pace/driving.gif" width="100%" alt="Driving through Port Calder in Pace: traffic, pedestrians and a corner taken at speed"/>
+</p>
+
 <table>
   <tr>
     <td align="center" width="25%"><h3>150,000+</h3>lines of code, 80,000 of them C++20</td>
@@ -25,6 +29,17 @@ A complete third-person open-city game on an engine I wrote myself, with no Unre
 </table>
 
 First commit on 7 December 2026. I work solo and direct AI coding agents, and the engine grows every day. The repository is private, and **the source code is available on request**: [email me](mailto:christianangelovv@gmail.com).
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/pace/street.jpg" alt="The player running down a city pavement in Pace"/><br/><sub>On the run after a robbery</sub></td>
+    <td width="50%"><img src="assets/pace/city.jpg" alt="Port Calder seen from above"/><br/><sub>Port Calder from above</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/pace/bank-debug.jpg" alt="Bank robbery in Pace with the debug overlay showing tills, vault and camera"/><br/><sub>The bank robbery with the debug overlay on</sub></td>
+    <td width="50%"><img src="assets/pace/night.jpg" alt="A street lamp lighting a van at night in Pace"/><br/><sub>Lamp light and shadows at night</sub></td>
+  </tr>
+</table>
 
 ### What is in it
 
